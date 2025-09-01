@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday 💖</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      /* animasi gradasi background */
+      background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+      background-size: 800% 800%;
+      animation: gradientBG 15s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Efek hujan foto */
+    .rain {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .photo {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      background-size: cover;
+      background-position: center;
+      border-radius: 20px;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-150px) rotateY(0deg) rotateZ(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotateY(360deg) rotateZ(180deg); opacity: 0; }
+    }
+
+    #loading {
+      font-size: 1.5rem;
+      animation: blink 1.5s infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0.5; } }
+
+    #message {
+      display: none;
+      font-size: 2rem;
+      animation: fadeIn 2s forwards;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    #playBtn {
+      display: none;
+      margin-top: 20px;
+      padding: 12px 24px;
+      background: #ff4081;
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      transition: background 0.3s, transform 0.3s;
+      animation: pulse 2s infinite;
+    }
+
+    #playBtn:hover {
+      background: #e91e63;
+      transform: scale(1.1);
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    #videoContainer {
+      display: none;
+      width: 100%;
+      height: 100%;
+      background: black;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+  <div class="rain"></div>
+
+  <div id="loading">Selamat Ulang Tahun ke 18, Sayangku 💕</div>
+
+  <div id="message">Jangan bosan sama bepi yah....</div>
+
+  <button id="playBtn">▶ Putar Video</button>
+
+  <div id="videoContainer">
+    <video id="video" controls>
+      <source src="video.mp4" type="video/mp4">
+      Browser kamu tidak mendukung video.
+    </video>
+  </div>
+
+  <script>
+    const rain = document.querySelector('.rain');
+    const photoURL = 'file.jpg' // foto pacar
+
+    function createPhoto() {
+      const photo = document.createElement('div');
+      photo.classList.add('photo');
+      photo.style.left = Math.random() * window.innerWidth + 'px';
+      photo.style.animationDuration = (4 + Math.random() * 3) + 's';
+      photo.style.backgroundImage = 'url(${photoURL})';
+      rain.appendChild(photo);
+      setTimeout(() => photo.remove(), 7000);
+    }
+    setInterval(createPhoto, 800);
+
+    const loading = document.getElementById('loading');
+    const message = document.getElementById('message');
+    const playBtn = document.getElementById('playBtn');
+    const videoContainer = document.getElementById('videoContainer');
+    const video = document.getElementById('video');
+
+    // Loading 3 detik
+    setTimeout(() => {
+      loading.style.display = "none";
+      message.style.display = "block";
+    }, 3000);
+
+    // Setelah 6 detik tampil tombol Play
+    setTimeout(() => {
+      message.style.display = "none";
+      playBtn.style.display = "inline-block";
+    }, 6000);
+
+    // Klik tombol → tampil video
+    playBtn.addEventListener('click', () => {
+      playBtn.style.display = "none";
+      videoContainer.style.display = "block";
+      video.play();
+    });
+  </script>
+</body>
+</html>
